@@ -1,6 +1,7 @@
-07c6fcf16890daa62b3ec192316f03bb *DESCRIPTION
+1a9f48ca0b88e798995dfa78611e5f2a *DESCRIPTION
 7fad9aedd59bf30ce2811b42a708aa4d *NAMESPACE
-b2a42aa85de86d47aacfcfad55d86f54 *R/Burnet_Barr.r
+3d667858cadffe4547aa22a1bf130ab4 *NEWS.md
+b2a42aa85de86d47aacfcfad55d86f54 *R/Burnett_Barr.r
 7ab0f08600afcab9deba5c3eda3707e5 *R/Harwell_Serlin.r
 651869702dc3ec9679a57089cd5e2e6b *R/Hettmansperger_McKean.r
 879eea16f82f1dd744e40d0028f1ba26 *R/McSweeny_Porter.r
@@ -11,8 +12,8 @@ fd7d56b2e286a08c1fbb8713940173b6 *R/Puri_Sen_MB.r
 c918ee1539311202037f587c3e207836 *R/Quade.r
 9331cb77692888b2ce8cdf33ade1c303 *R/Shirley.r
 f648502080dd054523cf4c78906199cc *R/npANCOVA-package.r
-f370850a70123f9d69d3394fd75ac17f *inst/WORDLIST
-5948253ea151233cb0443ac7a539a31b *man/Burnett_Barr.Rd
+492d9ded35fe3ac94b95f12d7512eb58 *inst/WORDLIST
+b9133c186dbcafc81f5dbc8476e39479 *man/Burnett_Barr.Rd
 13a6f676b443e50ce9980b840dd92959 *man/Harwell_Serlin.Rd
 db3391f28a6cbd51f6a8bbbd1052fd4b *man/Hettmansperger_McKean.Rd
 cbbac6591247247cdac747c40b568c7a *man/McSweeny_Porter.Rd
@@ -22,4 +23,4 @@ cbbac6591247247cdac747c40b568c7a *man/McSweeny_Porter.Rd
 9ea2c34b965c8ed38d17bf116c1bc758 *man/Puri_Sen_OU.Rd
 b0979a62408393bddc1989aeb249d74f *man/Quade.Rd
 12487a5094176e1fdb3f1f45312fa4be *man/Shirley.Rd
-30ef97b80d08be55698ae9873077058a *man/npANCOVA.Rd
+11955da905f5a6a7b82f0ebc9b3c6a5b *man/npANCOVA.Rd

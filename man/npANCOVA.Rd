@@ -34,8 +34,8 @@ The main functions provided by the package are:
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/Mina7Jahangiri7/npANCOVA}
-  \item Report bugs at \url{https://github.com/Mina7Jahangiri7/npANCOVA/issues}
+  \item \url{https://github.com/MinaJahangiri/npANCOVA}
+  \item Report bugs at \url{https://github.com/MinaJahangiri/npANCOVA/issues}
 }
 
 }
@@ -45,12 +45,12 @@ Useful links:
 Authors:
 \itemize{
   \item Ali Taghavi Rad (\href{https://orcid.org/0009-0007-5529-8712}{ORCID})
-  \item Keith Goldfeld (\href{https://orcid.org/0000-0002-0292-8780}{ORCID})
+  \item Anoshirvan Kazemnejad (\href{https://orcid.org/0000-0002-0143-9635}{ORCID})
 }
 
 Other contributors:
 \itemize{
-  \item Anoshirvan Kazemnejad (\href{https://orcid.org/0000-0002-0143-9635}{ORCID}) [contributor]
+  \item Keith Goldfeld (\href{https://orcid.org/0000-0002-0292-8780}{ORCID}) [contributor]
   \item Shayan Mostafaei (\href{https://orcid.org/0000-0002-1966-1306}{ORCID}) [contributor]
 }
 
