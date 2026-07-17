@@ -4,13 +4,15 @@
 \alias{Harwell_Serlin}
 \title{Harwell and Serlin Method for Nonparametric ANCOVA}
 \usage{
-Harwell_Serlin(data, formula)
+Harwell_Serlin(formula, data)
 }
 \arguments{
-\item{data}{A data frame containing the variables specified in the formula.}
-
 \item{formula}{An object of class "formula": a symbolic description of the 
-model to be fitted. The structure should be `response ~ covariate1 + ... + group`.}
+model to be fitted. The structure should be `response ~ covariate1 + ... + group`. 
+The grouping variable should be the last term in the formula.}
+
+\item{data}{A data frame containing the variables specified in the formula. 
+All variables used in the model should be complete; missing values are not allowed.}
 }
 \value{
 A list containing the following components:
@@ -20,7 +22,7 @@ A list containing the following components:
   \item{statistics}{The Harwell-Serlin test statistic.}
   \item{df}{The degrees of freedom for the test.}
   \item{p_value}{The p-value of the test.}
-  \item{data}{The original data frame with added columns for ranks.}
+  \item{data}{The original data frame with added rank columns.}
 }
 }
 \description{
@@ -42,10 +44,12 @@ results <- Harwell_Serlin(
 )
 
 # 3. View the results
-print(results$p_value)
-print(paste("Statistic:", results$statistics,"df:", results$df, "P-value:", results$p_value))
+print(results)
+print(paste("Statistic:", results$statistics,
+  "df:", results$df,
+  "P-value:", results$p_value))
 
 }
 \references{
-Harwell MR, Serlin RCJPB. An empirical study of a proposed test of nonparametric analysis of covariance. 1988;104(2):268.
+Harwell, M. R., & Serlin, R. C. (1988). An empirical study of a proposed test of nonparametric analysis of covariance. \emph{Psychological Bulletin}, 104(2), 268.
 }

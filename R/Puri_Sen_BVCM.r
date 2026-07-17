@@ -1,27 +1,29 @@
-#' Puri and Sen Method with Unbiased Variance-Covariance Matrix for Nonparametric ANCOVA: Multiple Covariates
+#' Puri and Sen Method for Nonparametric ANCOVA with Biased Variance-Covariance Matrix 
 #'
-#' Performs the Puri and Sen method for multiple covariates using an unbiased
+#' Performs the Puri and Sen method using a biased
 #' variance-covariance matrix.
 #'
 #' @param data A data frame containing the variables specified in the formula.
+#' All variables used in the model should be complete; missing values are not allowed.
 #' @param formula An object of class "formula": a symbolic description of the 
 #' model to be fitted. The structure should be `response ~ covariate1 + ... + group`.
+#' The grouping variable should be the last term in the formula.
 #'
 #' @return A list containing the following components:
 #' \describe{
 #'   \item{residuals}{A vector of residuals for each group.}
-#'   \item{V}{The unbiased variance-covariance matrix.}
+#'   \item{V}{The biased variance-covariance matrix.}
 #'   \item{inverse_V}{The inverse of the variance-covariance matrix.}
 #'   \item{L_statistic}{The Puri and Sen L-statistic.}
 #'   \item{df}{The degrees of freedom for the test.}
 #'   \item{p_value}{The corresponding p-value of the L-statistic.}
-#'   \item{data}{The original data frame with added columns for ranks.}
+#'   \item{data}{The original data frame with added rank columns.}
 #' }
 #'
 #' @references
-#' Puri ML, Sen PKJAoMS. Analysis of covariance based on general rank scores. 1969;40(2):610-8.
+#' Puri, M. L., & Sen, P. K. (1969). Analysis of covariance based on general rank scores. \emph{The Annals of Mathematical Statistics}, 40(2), 610-618.
 #'
-#' Olejnik SF, Algina JJER. A review of nonparametric alternatives to analysis of covariance. 1985;9(1):51-83.
+#' Olejnik, S. F., & Algina, J. (1985). A review of nonparametric alternatives to analysis of covariance. \emph{Journal of Educational Research}, 9(1), 51-83.
 #'
 #' @examples
 #' # 1. Create a sample data frame
@@ -32,26 +34,28 @@
 #'   covariate2 = c(12, 21, 24, 29, 34, 17, 2, 40, 38, 36, 8, 1, 9, 28, 16)
 #' )
 #'
-#' # 2. Run the Puri and Sen (MU) method
-#' results <- Puri_Sen_MU(
+#' # 2. Run the Puri and Sen (BVCM) method
+#' results <- Puri_Sen_BVCM(
 #'   formula = response ~ covariate1 + covariate2 + group,
 #'   data = data
 #' )
 #'
 #' # 3. View the results
 #' print(results) 
-#' print(paste("Statistic:", results$L_statistic,"df:", results$df, "P-value:", results$p_value))
+#' print(paste("Statistic:", results$L_statistic,
+#'   "df:", results$df,
+#'   "P-value:", results$p_value))
 #'
-#' @importFrom stats lm pchisq terms as.formula cov
+#' @importFrom stats lm cov.wt pchisq terms as.formula
 #' @export
-Puri_Sen_MU <- function(data, formula) {
+Puri_Sen_BVCM <- function(formula, data) {
   if (!is.data.frame(data)) {
     stop("The dataset must be a data frame.")
   }
   if (any(is.na(data))) {
     stop("The dataset contains missing values.")
   }
-  
+
   if (grepl("~\\s*\\.$", deparse(formula))) {
     stop("Formula cannot end with '~.'.")
   }
@@ -97,12 +101,13 @@ Puri_Sen_MU <- function(data, formula) {
       mean(data[data[[group]] == f, paste0("ranked_", covariate)], na.rm = TRUE)
     })
   }
+
   factor_mean$ranked_response_mean <- sapply(unique_factors, function(f) {
     mean(data[data[[group]] == f, "ranked_response"], na.rm = TRUE)
   })
 
   ranked_cols <- c("ranked_response", paste0("ranked_", covariates))
-  mean_rank <- mean(rowMeans(data[ranked_cols]))
+  mean_rank <- mean(rowMeans(data[ranked_cols])) # Simplified mean rank calculation
 
   factor_mean_response <- factor_mean$ranked_response_mean - mean_rank
 
@@ -111,6 +116,7 @@ Puri_Sen_MU <- function(data, formula) {
     factor_data <- data[data[[group]] == unique_factors[i], paste0("ranked_", covariates), drop = FALSE]
     factor_mean_covariate[, i] <- colMeans(factor_data, na.rm = TRUE) - mean_rank
   }
+
   formula_lm <- as.formula(paste("ranked_response ~", paste(paste0("ranked_", covariates), collapse = "+")))
   lm_fit <- lm(formula_lm, data = data)
 
@@ -121,7 +127,7 @@ Puri_Sen_MU <- function(data, formula) {
     residuals[i] <- factor_mean_response[i] - sum(coef_values * factor_mean_covariate[, i])
   }
 
-  V <- cov(data[grepl("^ranked_", names(data))])
+  V <- cov.wt(data[ranked_cols], method = "ML")$cov
   if (det(V) == 0) {
     warning("Covariance matrix is singular; cannot compute statistic.")
     return(list(L_statistic = NA, p_value = NA))
@@ -137,13 +143,15 @@ Puri_Sen_MU <- function(data, formula) {
   df <- k - 1
   p_value <- 1 - pchisq(L_statistics, df)
 
-  return(list(
+  list(
+    method_name = "Puri_Sen_BVCM",
+    formula = formula,
     residuals = residuals,
     V = V,
-    inverse_V = solve(V),
+    inverse_V = inverse_V,
     L_statistic = L_statistics,
     df = df,
     p_value = p_value,
     data = data
-  ))
+  )
 }

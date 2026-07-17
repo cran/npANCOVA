@@ -5,23 +5,25 @@
 #' and then performs an ANOVA on the residuals of that model.
 #'
 #' @param data A data frame containing the variables specified in the formula.
+#' All variables used in the model should be complete; missing values are not allowed.
 #' @param formula An object of class "formula": a symbolic description of the 
 #' model to be fitted. The structure should be `response ~ covariate1 + ... + group`.
+#' The grouping variable should be the last term in the formula.
 #'
 #' @return A list containing the following components:
 #' \describe{
-#'   \item{regression_equation}{Summary of the linear model regressing the ranked response on the ranked covariates.}
-#'   \item{anova_summary}{The summary of the ANOVA model performed on the residuals.}
+#'   \item{regression_equation}{The summary of the linear model regressing the ranked response on the ranked covariates.}
+#'   \item{regression_equation_residuals}{The summary of the model fitting residuals on the group.}
 #'   \item{group_means}{A data frame of the mean of residuals for each group.}
 #'   \item{group_sds}{A data frame of the standard deviation of residuals for each group.}
-#'   \item{regression_equation_residuals}{The summary of the model fitting residuals on the group.}
+#'   \item{anova_summary}{The summary of the ANOVA model performed on the residuals.}
 #'   \item{data}{The original data frame augmented with ranked variables and residuals.}
 #' }
 #'
 #' @references
-#' Quade DJJotASA. Rank analysis of covariance. 1967;62(320):1187-200.
+#' Quade, D. (1967). Rank analysis of covariance. \emph{Journal of the American Statistical Association}, 62(320), 1187-1200.
 #'
-#' Olejnik SF, Algina JJER. A review of nonparametric alternatives to analysis of covariance. 1985;9(1):51-83.
+#' Olejnik, S. F., & Algina, J. (1985). A review of nonparametric alternatives to analysis of covariance. \emph{Journal of Educational Research}, 9(1), 51-83.
 #'
 #' @examples
 #' # 1. Create a sample data frame
@@ -40,11 +42,11 @@
 #'
 #' # 3. View the results
 #' print(results)
-#' print(results$anova_summary)
+#' print(results$anova)
 #'
 #' @importFrom stats lm residuals aov sd as.formula aggregate terms reformulate
 #' @export
-Quade <- function(data, formula) {
+Quade <- function(formula, data) {
 
   if (!is.data.frame(data)) {
     stop("The dataset must be a data frame.")
@@ -107,11 +109,13 @@ Quade <- function(data, formula) {
   group_sd <- aggregate(aov_formula, data = data, FUN = sd)
 
   list(
+    method_name = "Quade",
+    formula = formula,
     regression_equation = summary(lm_fit),
-    anova_summary = anova_summary,
+    regression_equation_residuals = summary(lm_fit_residuals),
     group_means = group_mean,
     group_sds = group_sd,
-    regression_equation_residuals = summary(lm_fit_residuals),
+    anova = anova_summary,
     data = data
   )
 }

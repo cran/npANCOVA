@@ -4,28 +4,33 @@
 \alias{Hettmansperger_McKean}
 \title{Hettmansperger and McKean Method for ANCOVA}
 \usage{
-Hettmansperger_McKean(data, formula)
+Hettmansperger_McKean(formula, data)
 }
 \arguments{
-\item{data}{A data frame containing the variables specified in the formula.}
-
 \item{formula}{An object of class "formula": a symbolic description of the 
-model to be fitted. The structure should be `response ~ covariate1 + ... + group`.}
+model to be fitted. The structure should be `response ~ covariate1 + ... + group`. 
+The grouping variable should be the last term in the formula.}
+
+\item{data}{A data frame containing the variables specified in the formula.
+All variables used in the model should be complete; missing values are not allowed.}
 }
 \value{
 A list containing the following components:
 \describe{
   \item{regression_equation_covariate}{The summary of the initial model fitting response on covariates.}
   \item{regression_equation_residuals}{The summary of the model fitting weighted ranked residuals on the group.}
-  \item{anova}{The ANOVA table for the model based on weighted ranked residuals.}
   \item{group_means}{A data frame of the mean of weighted ranked residuals for each group.}
   \item{group_sds}{A data frame of the standard deviation of weighted ranked residuals for each group.}
+  \item{anova}{The ANOVA table for the model based on weighted ranked residuals.}
+  \item{statistic}{The test statistic.}
+  \item{df}{The degrees of freedom for the test.}
+  \item{p_value}{The p-value of the test.}
   \item{data}{The original data frame augmented with residuals, ranked residuals, and weighted ranked residuals.}
 }
 }
 \description{
 Applies rank-based residual analysis for ANCOVA. This method involves
-fitting a model of the response on the covariate, calculating residuals,
+fitting a model of the response on the covariate (s), calculating residuals,
 ranking them, and then performing an ANOVA on the (weighted) ranked residuals.
 }
 \examples{
@@ -45,11 +50,13 @@ results <- Hettmansperger_McKean(
 
 # 3. View the results
 print(results)
-print(results$anova)
+print(paste("Statistic:", results$statistics,
+"df:", results$df,
+"P-value:", results$p_value))
 
 }
 \references{
-Hettmansperger TP, McKean JWJT. A robust alternative based on ranks to least squares in analyzing linear models. 1977;19(3):275-84.
+Hettmansperger, T. P., & McKean, J. W. (1977). A robust alternative based on ranks to least squares in analyzing linear models. \emph{Technometrics}, 19(3), 275-284.
 
-Hettmansperger TP, McKean JWJJotASA. A geometric interpretation of inferences based on ranks in the linear model. 1983;78(384):885-93.
+Hettmansperger, T. P., & McKean, J. W. (1983). A geometric interpretation of inferences based on ranks in the linear model. \emph{Journal of the American Statistical Association}, 78(384), 885-893.
 }

@@ -1,25 +1,27 @@
-#' McSweeny and Porter Method for Nonparametric ANCOVA
+#' McSweeney and Porter Method for Nonparametric ANCOVA
 #'
 #' Performs rank-based ANCOVA with and without an interaction term between the covariates and the group.
 #'
 #' @param data A data frame containing the variables specified in the formula.
+#' All variables used in the model should be complete; missing values are not allowed.
 #' @param formula An object of class "formula": a symbolic description of the 
 #' model to be fitted. The structure should be `response ~ covariate1 + ... + group`.
+#' The grouping variable should be the last term in the formula.
 #'
 #' @return A list containing the following components:
 #' \describe{
-#'   \item{regression_equation_covariate}{Summary of the model with only covariates.}
-#'   \item{regression_equation_covariate_group}{Summary of the model with covariates and group main effects.}
+#'   \item{regression_equation_covariate}{The summary of the model with only covariates.}
+#'   \item{regression_equation_covariate_group}{The summary of the model with covariates and group main effects.}
+#'   \item{regression_equation_interaction}{The summary of the model including the interaction term.}
 #'   \item{group_effect}{The result of an ANOVA test for group effect.}
 #'   \item{interaction_effect}{The result of an ANOVA test for interaction effect between group and covariate variables.}
-#'   \item{regression_equation_interaction}{Summary of the model including the interaction term.}
-#'   \item{data}{The original data frame with added columns for ranks.}
+#'   \item{data}{The original data frame with added rank columns.}
 #' }
 #'
 #' @references
-#' McSweeney M, Porter AJOp. Small sample properties of nonparametric index of response and rank analysis of covariance. 1971;16.
+#' McSweeney, M., & Porter, A. (1971). Small sample properties of nonparametric index of response and rank analysis of covariance. \emph{Omega}, 16.
 #'
-#' Olejnik SF, Algina JJER. A review of nonparametric alternatives to analysis of covariance. 1985;9(1):51-83.
+#' Olejnik, S. F., & Algina, J. (1985). A review of nonparametric alternatives to analysis of covariance. \emph{Journal of Educational Research}, 9(1), 51-83.
 #'
 #' @examples
 #' # 1. Create a sample data frame
@@ -30,8 +32,8 @@
 #'   covariate2 = c(12, 21, 24, 29, 34, 17, 2, 40, 38, 36, 8, 1, 9, 28, 16)
 #' )
 #'
-#' # 2. Run the McSweeny and Porter method
-#' results <- McSweeny_Porter(
+#' # 2. Run the McSweeney and Porter method
+#' results <- McSweeney_Porter(
 #'   formula = response ~ covariate1 + covariate2 + group,
 #'   data = data
 #' )
@@ -43,7 +45,7 @@
 #'
 #' @importFrom stats lm anova as.formula terms
 #' @export
-McSweeny_Porter <- function(data, formula) {
+McSweeney_Porter <- function(formula, data) {
   if (!is.data.frame(data)) {
     stop("Error: The dataset must be a data frame.")
   }
@@ -107,11 +109,13 @@ McSweeny_Porter <- function(data, formula) {
   interaction_effect <- anova(fit2, fit3)
 
   list(
+    method_name = "McSweeney_Porter",
+    formula = formula,
     regression_equation_covariate = summary(fit1),
     regression_equation_covariate_factor = summary(fit2),
+    regression_equation_interaction = summary(fit3),
     group_effect = group_effect,
     interaction_effect = interaction_effect,
-    regression_equation_interaction = summary(fit3),
     data = data
   )
 }

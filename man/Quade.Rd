@@ -4,22 +4,24 @@
 \alias{Quade}
 \title{Quade Method for Nonparametric ANCOVA}
 \usage{
-Quade(data, formula)
+Quade(formula, data)
 }
 \arguments{
-\item{data}{A data frame containing the variables specified in the formula.}
-
 \item{formula}{An object of class "formula": a symbolic description of the 
-model to be fitted. The structure should be `response ~ covariate1 + ... + group`.}
+model to be fitted. The structure should be `response ~ covariate1 + ... + group`.
+The grouping variable should be the last term in the formula.}
+
+\item{data}{A data frame containing the variables specified in the formula.
+All variables used in the model should be complete; missing values are not allowed.}
 }
 \value{
 A list containing the following components:
 \describe{
-  \item{regression_equation}{Summary of the linear model regressing the ranked response on the ranked covariates.}
-  \item{anova_summary}{The summary of the ANOVA model performed on the residuals.}
+  \item{regression_equation}{The summary of the linear model regressing the ranked response on the ranked covariates.}
+  \item{regression_equation_residuals}{The summary of the model fitting residuals on the group.}
   \item{group_means}{A data frame of the mean of residuals for each group.}
   \item{group_sds}{A data frame of the standard deviation of residuals for each group.}
-  \item{regression_equation_residuals}{The summary of the model fitting residuals on the group.}
+  \item{anova_summary}{The summary of the ANOVA model performed on the residuals.}
   \item{data}{The original data frame augmented with ranked variables and residuals.}
 }
 }
@@ -45,11 +47,11 @@ results <- Quade(
 
 # 3. View the results
 print(results)
-print(results$anova_summary)
+print(results$anova)
 
 }
 \references{
-Quade DJJotASA. Rank analysis of covariance. 1967;62(320):1187-200.
+Quade, D. (1967). Rank analysis of covariance. \emph{Journal of the American Statistical Association}, 62(320), 1187-1200.
 
-Olejnik SF, Algina JJER. A review of nonparametric alternatives to analysis of covariance. 1985;9(1):51-83.
+Olejnik, S. F., & Algina, J. (1985). A review of nonparametric alternatives to analysis of covariance. \emph{Journal of Educational Research}, 9(1), 51-83.
 }

@@ -1,27 +1,32 @@
 #' Hettmansperger and McKean Method for ANCOVA
 #'
 #' Applies rank-based residual analysis for ANCOVA. This method involves
-#' fitting a model of the response on the covariate, calculating residuals,
+#' fitting a model of the response on the covariate (s), calculating residuals,
 #' ranking them, and then performing an ANOVA on the (weighted) ranked residuals.
 #'
 #' @param data A data frame containing the variables specified in the formula.
+#' All variables used in the model should be complete; missing values are not allowed.
 #' @param formula An object of class "formula": a symbolic description of the 
-#' model to be fitted. The structure should be `response ~ covariate1 + ... + group`.
+#' model to be fitted. The structure should be `response ~ covariate1 + ... + group`. 
+#' The grouping variable should be the last term in the formula.
 #'
 #' @return A list containing the following components:
 #' \describe{
 #'   \item{regression_equation_covariate}{The summary of the initial model fitting response on covariates.}
 #'   \item{regression_equation_residuals}{The summary of the model fitting weighted ranked residuals on the group.}
-#'   \item{anova}{The ANOVA table for the model based on weighted ranked residuals.}
 #'   \item{group_means}{A data frame of the mean of weighted ranked residuals for each group.}
 #'   \item{group_sds}{A data frame of the standard deviation of weighted ranked residuals for each group.}
+#'   \item{anova}{The ANOVA table for the model based on weighted ranked residuals.}
+#'   \item{statistic}{The test statistic.}
+#'   \item{df}{The degrees of freedom for the test.}
+#'   \item{p_value}{The p-value of the test.}
 #'   \item{data}{The original data frame augmented with residuals, ranked residuals, and weighted ranked residuals.}
 #' }
 #'
 #' @references
-#' Hettmansperger TP, McKean JWJT. A robust alternative based on ranks to least squares in analyzing linear models. 1977;19(3):275-84.
+#' Hettmansperger, T. P., & McKean, J. W. (1977). A robust alternative based on ranks to least squares in analyzing linear models. \emph{Technometrics}, 19(3), 275-284.
 #'
-#' Hettmansperger TP, McKean JWJJotASA. A geometric interpretation of inferences based on ranks in the linear model. 1983;78(384):885-93.
+#' Hettmansperger, T. P., & McKean, J. W. (1983). A geometric interpretation of inferences based on ranks in the linear model. \emph{Journal of the American Statistical Association}, 78(384), 885-893.
 #'
 #' @examples
 #' # 1. Create a sample data frame
@@ -40,11 +45,13 @@
 #'
 #' # 3. View the results
 #' print(results)
-#' print(results$anova)
+#' print(paste("Statistic:", results$statistics,
+#' "df:", results$df,
+#' "P-value:", results$p_value))
 #'
 #' @importFrom stats lm residuals anova aggregate sd terms reformulate
 #' @export
-Hettmansperger_McKean <- function(data, formula) {
+Hettmansperger_McKean <- function(formula, data) {
 
   if (!is.data.frame(data)) {
     stop("The dataset must be a data frame.")
@@ -69,7 +76,7 @@ Hettmansperger_McKean <- function(data, formula) {
   covariates <- predictors[-length(predictors)]
 
   if (length(covariates) == 0) {
-      stop("No covariate found in the formula. At least one is required.")
+    stop("No covariate found in the formula. At least one is required.")
   }
 
   if (!is.numeric(data[[response]]) && !is.integer(data[[response]])) {
@@ -80,13 +87,15 @@ Hettmansperger_McKean <- function(data, formula) {
     stop("All covariates must be numeric or integer.")
   }
 
-  if (!is.factor(data[[group]]))
+  if (!is.factor(data[[group]])) {
     data[[group]] <- factor(data[[group]])
+  }
 
   formula_lm1 <- reformulate(termlabels = covariates, response = response)
   fit <- lm(formula_lm1, data = data)
+
   data$residuals <- residuals(fit)
-  data$rank_residuals <- rank(data$residuals)
+  data$rank_residuals <- rank(data$residuals, ties.method = "average")
   data$weighted_rank_residuals <- sqrt(12) *
     ((data$rank_residuals / (nrow(data) + 1)) - 0.5)
 
@@ -94,18 +103,29 @@ Hettmansperger_McKean <- function(data, formula) {
   fit_residuals <- lm(formula_lm2, data = data)
   anova_table <- anova(fit_residuals)
 
-  # Note: `aggregate` can use a formula directly.
+  group_row <- anova_table[1, , drop = FALSE]
+
+  statistics <- unname(group_row[["Sum Sq"]])
+  df_group <- unname(group_row[["Df"]])
+  p_value <- pchisq(statistics, df = df_group, lower.tail = FALSE)
+  critical_value <- qchisq(0.95, df = df_group)
+
   group_mean <- aggregate(formula_lm2, data = data, FUN = mean)
   group_sd <- aggregate(formula_lm2, data = data, FUN = sd)
 
-  return(list(
+  result <- list(
+    method_name = "Hettmansperger_McKean",
+    formula = formula,
     regression_equation_covariate = summary(fit),
     regression_equation_residuals = summary(fit_residuals),
-    anova = anova_table,
     group_means = group_mean,
     group_sds = group_sd,
+    anova = anova_table,
+    statistics = statistics,
+    df = df_group,
+    p_value = p_value,
     data = data
-  ))
+  )
 }
 
 

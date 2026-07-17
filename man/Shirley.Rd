@@ -4,27 +4,29 @@
 \alias{Shirley}
 \title{Shirley Method for Nonparametric ANCOVA}
 \usage{
-Shirley(data, formula)
+Shirley(formula, data)
 }
 \arguments{
-\item{data}{A data frame containing the variables specified in the formula.}
-
 \item{formula}{An object of class "formula": a symbolic description of the 
-model to be fitted. The structure should be `response ~ covariate1 + ... + group`.}
+model to be fitted. The structure should be `response ~ covariate1 + ... + group`.
+The grouping variable should be the last term in the formula.}
+
+\item{data}{A data frame containing the variables specified in the formula.
+All variables used in the model should be complete; missing values are not allowed.}
 }
 \value{
 A list containing components related to the group and interaction effects, including:
 \describe{
+  \item{regression_equation_covariate}{The summary of the model with only covariates.}
+  \item{regression_equation_covariate_group}{The summary of the model with covariates and group main effects.}
+  \item{regression_equation_interaction}{The summary of the model including the interaction term.}
   \item{statistics_group}{The test statistic for the main group effect.}
+  \item{df_group}{The degrees of freedom for the group effect.}
   \item{p_value_group}{The p-value for the main group effect.}
-  \item{df_group}{Degrees of freedom for the group effect.}
   \item{statistics_interaction}{The test statistic for the interaction effect.}
+  \item{df_interaction}{The degrees of freedom for the interaction effect.}
   \item{p_value_interaction}{The p-value for the interaction effect.}
-  \item{df_interaction}{Degrees of freedom for the interaction effect.}
-  \item{regression_equation_covariate}{Summary of the model with only covariates.}
-  \item{regression_equation_covariate_group}{Summary of the model with covariates and group main effects.}
-  \item{regression_equation_interaction}{Summary of the model including the interaction term.}
-  \item{data}{The original data frame with added columns for ranks.}
+  \item{data}{The original data frame with added rank columns.}
 }
 }
 \description{
@@ -58,7 +60,7 @@ print(paste("Statistic:", results$statistics_interaction,
 
 }
 \references{
-Burnett TD, Barr DRJE, Measurement P. A nonparametric analogy of analysis of covariance. 1977;37(2):341-8.
+Burnett, T. D., & Barr, D. R. (1977). A nonparametric analogy of analysis of covariance. \emph{Educational and Psychological Measurement}, 37(2), 341-348.
 
-Olejnik SF, Algina JJER. A review of nonparametric alternatives to analysis of covariance. 1985;9(1):51-83.
+Olejnik, S. F., & Algina, J. (1985). A review of nonparametric alternatives to analysis of covariance. \emph{Journal of Educational Research}, 9(1), 51-83.
 }

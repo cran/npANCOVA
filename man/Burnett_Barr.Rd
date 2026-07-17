@@ -4,25 +4,27 @@
 \alias{Burnett_Barr}
 \title{Burnett and Barr Method for Nonparametric ANCOVA}
 \usage{
-Burnett_Barr(data, formula)
+Burnett_Barr(formula, data)
 }
 \arguments{
-\item{data}{A data frame containing the variables specified in the formula.}
-
 \item{formula}{An object of class "formula": a symbolic description of the 
-model to be fitted. The structure should be `response ~ covariate + group`.}
+model to be fitted. The structure should be `response ~ covariate + group`.
+The grouping variable should be the last term in the formula.}
+
+\item{data}{A data frame containing the variables specified in the formula.
+All variables used in the model should be complete; missing values are not allowed.}
 }
 \value{
 A list containing the following components:
 \describe{
   \item{regression_equation}{The summary of the fitted linear model.}
   \item{anova}{The ANOVA table from the fitted model.}
-  \item{data}{The original data frame with added columns for ranks.}
+  \item{data}{The original data frame with added rank columns.}
 }
 }
 \description{
-Implements the Burnett and Barr rank-based method for ANCOVA. This method is
-suitable for models with one response, one covariate, and one grouping variable.
+Implements the Burnett and Barr rank-based method for ANCOVA. This method 
+compares groups while adjusting for only one covariate.
 }
 \examples{
 # 1. Create a sample data frame
@@ -44,7 +46,7 @@ print(results$anova)
 
 }
 \references{
-Burnett TD, Barr DRJE, Measurement P. A nonparametric analogy of analysis of covariance. 1977;37(2):341-8.
+Burnett, T. D., & Barr, D. R. (1977). A nonparametric analogy of analysis of covariance. \emph{Educational and Psychological Measurement}, 37(2), 341-348.
 
-Olejnik SF, Algina JJER. A review of nonparametric alternatives to analysis of covariance. 1985;9(1):51-83.
+Olejnik, S. F., & Algina, J. (1985). A review of nonparametric alternatives to analysis of covariance. \emph{Journal of Educational Research}, 9(1), 51-83.
 }

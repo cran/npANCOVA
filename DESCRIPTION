@@ -1,8 +1,8 @@
 Package: npANCOVA
 Type: Package
 Title: Nonparametric ANCOVA Methods
-Version: 0.1.1
-Date: 2025-12-20
+Version: 0.2.0
+Date: 2026-07-17
 Authors@R: c(
     person(given = "Mina", family = "Jahangiri", role = c("aut", "cre"),
            email = "minajahangiri984@gmail.com",
@@ -43,6 +43,6 @@ Author: Mina Jahangiri [aut, cre] (ORCID:
   Keith Goldfeld [ctb] (ORCID: <https://orcid.org/0000-0002-0292-8780>),
   Shayan Mostafaei [ctb] (ORCID: <https://orcid.org/0000-0002-1966-1306>)
 Maintainer: Mina Jahangiri <minajahangiri984@gmail.com>
-Packaged: 2025-12-20 10:00:59 UTC; USER
+Packaged: 2026-07-17 10:21:33 UTC; USER
 Repository: CRAN
-Date/Publication: 2025-12-20 15:00:08 UTC
+Date/Publication: 2026-07-17 19:40:02 UTC
